@@ -8,7 +8,7 @@ import numpy as np
 import scipy.sparse as sp
 from scipy.optimize import Bounds, LinearConstraint, linprog, milp
 
-from .core import cut, evaluate
+from .core import cut, deficits, evaluate
 
 log = logging.getLogger('vesper')
 GAP = 1e-6  # relative gap at which a solve counts as optimal
@@ -101,7 +101,7 @@ def solve(block, rig, time_limit=300.0, gap=GAP):
             continue
         total = float(e['total'])
         if best is None or total < best[1]['total']:
-            best = wash, dict(label='feasible_not_proven', total=total, bound=bound, failed=failed)
+            best = wash, dict(label='feasible_not_proven', total=total, bound=bound, failed=failed, clock=r.status == 1)
         if r.status != 0:
             return best
         total = best[1]['total']
@@ -115,7 +115,7 @@ def solve(block, rig, time_limit=300.0, gap=GAP):
         return best
     log.warning('falling back to greedy')
     wash = greedy(block, rig)
-    return wash, dict(label='greedy', total=float(evaluate(block, rig, wash)['total']), bound=bound, failed=failed)
+    return wash, dict(label='greedy', total=float(evaluate(block, rig, wash)['total']), bound=bound, failed=failed, clock=True)
 
 
 def pack(order, rig, allowed):
@@ -144,13 +144,31 @@ def greedy(block, rig):
     return wash
 
 
+def windows(block, rig, time_limit, gap, length=60, keep=30):
+    """A long block as overlapping windows, each solved to `gap`; the first `keep` nights of a window are carried out."""
+    (n, T), d = block.shape, block.init
+    wash, info = np.zeros((n, T), bool), []
+    for a in range(0, T, keep):
+        b = min(a + length, T)
+        plan, i = solve(cut(block, a, b, d), rig, time_limit, gap)
+        end = T if b == T else a + keep
+        wash[:, a:end] = plan[:, :end - a]
+        d = deficits(cut(block, a, end, d), wash[:, a:end])[:, -1]
+        info.append(i)
+        if b == T:
+            break
+    total, bound = float(evaluate(block, rig, wash)['total']), relax(arc_costs(block, rig), rig)[0]
+    return wash, dict(label='greedy' if any(i['label'] == 'greedy' for i in info) else 'feasible_not_proven', total=total, bound=bound,
+                      failed=sum(i['failed'] for i in info), clock=any(i['clock'] for i in info), windows=len(info))
+
+
 def oracle(block, rig, time_limit=300.0, gap=3e-4):
     """Best schedule found when the whole realised path is known, and a bound no schedule can beat. Rain leaves every row
-    clean whatever was done before, so the season is solved exactly in pieces that start on rain days."""
+    clean whatever was done before, so the season splits exactly into pieces that start on rain days."""
     n, T = block.shape
     starts = sorted({0, *np.flatnonzero(block.reset).tolist(), T})
     wash, info = np.zeros((n, T), bool), []
     for a, b in zip(starts, starts[1:]):
-        wash[:, a:b], i = solve(cut(block, a, b, block.init if a == 0 else np.zeros(n)), rig, time_limit, gap)
+        wash[:, a:b], i = (solve if b - a <= 60 else windows)(cut(block, a, b, block.init if a == 0 else np.zeros(n)), rig, time_limit, gap)
         info.append(dict(nights=[a, b], **i))
-    return wash, dict(total=float(evaluate(block, rig, wash)['total']), bound=sum(i['bound'] for i in info), pieces=info)
+    return wash, dict(total=float(evaluate(block, rig, wash)['total']), bound=sum(i['bound'] for i in info), clock=any(i['clock'] for i in info), pieces=info)

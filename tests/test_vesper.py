@@ -101,6 +101,17 @@ def test_solver_failure_falls_back_to_a_labelled_greedy(monkeypatch, caplog):
     assert evaluate(cut(b, 0, 20, b.init), RIG, wash)['violations'] == 0
 
 
+def test_long_pieces_in_windows_stay_close_to_the_optimum():
+    _, b = year(9153, 12, 90)
+    b = cut(b, 0, 40, b.init)
+    rig = dataclasses.replace(RIG, battery_wh=200)
+    best, info = S.solve(b, rig)
+    wash, w = S.windows(b, rig, 300, S.GAP, length=20, keep=10)
+    assert info['label'] == 'optimal' and w['label'] == 'feasible_not_proven' and not w['clock']
+    assert evaluate(b, rig, wash)['violations'] == 0
+    assert w['bound'] - 1e-6 <= info['total'] <= w['total'] + 1e-6 <= 1.005 * info['total']
+
+
 def belief(n=40, **row):
     return dict(study='t', seed=9150, day=30, clean_kwh=33.0, rows=[
         dict(id=i + 1, mu=.97, sigma=.004, flag=False, gain=1.0, last_patrol=None, last_wash=None) | row for i in range(n)])

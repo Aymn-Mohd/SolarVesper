@@ -176,7 +176,7 @@ def audit(cfg, out):
                                    ledger_error_kwh=max(abs(clean - gross - e['loss']), abs(spent - (e['total'] - e['loss']))),
                                    labels=json.dumps({k: sum(a['label'] == k for a in acts) for k in sorted({a['label'] for a in acts})}).replace(',', ';'),
                                    slowest_solve_s=max((s.get('seconds', 0) for s in solves), default=0), wall_s=manifest['wall_s'],
-                                   bound_kwh=solves[0]['bound'] if policy == 'oracle' else None)
+                                   clock_stops=sum(s.get('clock', False) for s in solves), bound_kwh=solves[0]['bound'] if policy == 'oracle' else None)
         base, best = results['none']['total_kwh'], results['oracle']
         for r in results.values():
             r['value_kwh'] = base - r['total_kwh']
@@ -190,7 +190,7 @@ def audit(cfg, out):
         c = csv.DictWriter(f, list(rows[0]))
         c.writeheader()
         c.writerows(rows)
-    bad = [f"{r['policy']}-{r['seed']}" for r in rows if r['violations'] or r['ledger_error_kwh'] > 1e-9 or not r['oracle_dominates'] or not r['bound_holds']]
+    bad = [f"{r['policy']}-{r['seed']}" for r in rows if r['violations'] or r['clock_stops'] or r['ledger_error_kwh'] > 1e-9 or not r['oracle_dominates'] or not r['bound_holds']]
     print('\n'.join(f"{r['policy']:10}{r['seed']} capture {r['capture']:.4f}  robot {r['robot_kwh']:.0f} kWh  washes {r['washes']}  visits {r['inspections']}  "
                     f"violations {r['violations']}  ledger error {r['ledger_error_kwh']:.1e}" for r in rows))
     print('FAILED: ' + ', '.join(bad) if bad else 'all checks passed')
