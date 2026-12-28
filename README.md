@@ -47,9 +47,9 @@ Measured rig constants go into `configs/rig.csv` (`quantity,value,unit,source`).
 Needs a SolarLab checkout next to this one, or `SOLARLAB=/path`, and `pip install -e '.[study]'`.
 
 ```bash
-./check.sh                                       # all tests, about 15 s
-python -m vesper.study run configs/v1.json       # five plant-years, five policies
-python -m vesper.study audit configs/v1.json     # recomputes everything from the files
+./check.sh                                        # all tests, about 15 s
+python3 -m vesper.study run configs/v1.json       # five plant-years, five policies
+python3 -m vesper.study audit configs/v1.json     # recomputes everything from the files
 ```
 
 A run refuses to start on uncommitted code or an unregistered study, and never overwrites. Results and open points:
