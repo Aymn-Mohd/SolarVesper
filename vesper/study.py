@@ -60,6 +60,10 @@ def season(w, site):
 def simulate(w, policy, site, rig, study, write):
     """One policy over the year. `write(name, record)` stores BELIEFS, ACTIONS and LEDGER records day by day."""
     n, f = w.n - 1, Filter(w.n)
+    observer = None
+    if study == "v2":
+        from .mission import Observer
+        observer = Observer(w)
     loss, washed = np.zeros(w.n), np.zeros(w.n, bool)
     last = dict(last_patrol=[None] * n, last_wash=[None] * n)
     known, solves = None, []
@@ -68,11 +72,18 @@ def simulate(w, policy, site, rig, study, write):
         solves.append(info)
     for k in range(w.d):
         loss = w.advance(loss, k, washed)
-        x, u = f.step((1 - loss) * w.scale[k], washed, w.reset[k], w.cfg['dust']['residual'])
+        readings = (1 - loss) * w.scale[k]
+        if observer:
+            x, sd = observer.step(w, k, readings)
+            source = 'SolarFusion v5 power ensemble, estimator-only'
+        else:
+            x, u = f.step(readings, washed, w.reset[k], w.cfg['dust']['residual'])
+            sd = u * BAND / site['z95']
+            source = 'solarlab-kf, estimator-only'
         # The week up to today is all the planner knows about sunshine.
         clean = float(np.mean(export(w, np.zeros(1), np.arange(max(0, k - 6), k + 1))))
-        belief = dict(study=study, seed=w.cfg['seed'], day=k, clean_kwh=clean, source='solarlab-kf, estimator-only', rows=[
-            dict(id=i + 1, mu=float(x[i + 1]), sigma=float(u[i + 1] * BAND / site['z95']), flag=False, gain=1.0,
+        belief = dict(study=study, seed=w.cfg['seed'], day=k, clean_kwh=clean, source=source, rows=[
+            dict(id=i + 1, mu=float(x[i + 1]), sigma=float(sd[i + 1]), flag=False, gain=1.0,
                  last_patrol=last['last_patrol'][i], last_wash=last['last_wash'][i]) for i in range(n)])
         if policy in ('none', 'oracle'):
             ids = np.flatnonzero(known[:, k]) + 1 if policy == 'oracle' and k < w.d - 1 else []
@@ -83,7 +94,7 @@ def simulate(w, policy, site, rig, study, write):
             solves.append(dict(day=k, seconds=round(time.perf_counter() - start, 3), **info))
         washed = np.zeros(w.n, bool)
         washed[act['wash']] = True
-        if act['inspect']:  # SolarLab's inspection model; the reading reaches tomorrow's belief
+        if act['inspect'] and not observer:  # SolarLab's inspection model; the reading reaches tomorrow's belief
             seen = np.full(w.n, np.nan)
             seen[act['inspect']] = (1 - loss + w.scan[k])[act['inspect']]
             f.update(seen, w.cfg['service']['inspect_sd'] ** 2)
@@ -133,6 +144,10 @@ def one(cfg, seed, policy, out, prov):
     with open(folder / 'solves.json', 'x') as f:
         json.dump(solves, f)
     bound = {'risk': 'solarlab-kf 95% band, upper end'}.get(policy, 'none: mean belief')
+    if cfg['study'] == 'v2':
+        prov = dict(prov, t1_sha256=sha(Path(os.environ['T1'])))
+        if policy == 'risk':
+            bound = 'SolarFusion ensemble mean plus 1.96 mixture SD, uncalibrated'
     with open(folder / 'manifest.json', 'x') as f:
         json.dump(dict(seed=seed, policy=policy, bound_source=bound, wall_s=round(time.time() - start, 1), **prov,
                        files={name: sha(folder / name) for name in (*FILES, 'solves.json')}), f, indent=1)

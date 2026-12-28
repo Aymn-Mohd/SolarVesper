@@ -1,0 +1,25 @@
+{
+  "study": "v2",
+  "seeds": [9300, 9301, 9302, 9303, 9304],
+  "policies": ["none", "threshold", "risk", "vesper", "oracle"],
+  "rows": 40,
+  "days": 365,
+  "rig": "configs/rig.csv",
+  "site": {
+    "residual": 0.005,
+    "worst": 0.3,
+    "dust_per_day": 0.001595,
+    "window": 30,
+    "last_day": 364,
+    "threshold": 0.01,
+    "z95": 1.96,
+    "visit_gap": 28,
+    "visit_after_wash": 6,
+    "regret_nights": 1,
+    "time_limit": 300,
+    "closed": [
+      {"rows": [11, 20], "days": [100, 109]},
+      {"rows": [31, 40], "days": [250, 256]}
+    ]
+  }
+}
