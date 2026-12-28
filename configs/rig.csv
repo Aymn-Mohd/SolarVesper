@@ -1,0 +1,12 @@
+quantity,value,unit,source
+wash_min,25,min per row,PRD assumption
+wash_wh,60.3,Wh per row,PRD assumption
+inspect_min,1.5,min per row,placeholder: 60 s dwell (SolarLab synthetic rig log) + 14 m row at 0.5 m/s
+inspect_wh,1.15,Wh per row,placeholder: 24 W for 60 s + 14 m at 0.0533 Wh/m (SolarLab synthetic rig log)
+mission_wh,42.7,Wh per night flown,placeholder: 800 m round trip to row 40 at 0.0533 Wh/m
+speed_mps,0.5,m/s,PRD assumption
+pitch_m,10,m,PRD assumption
+night_min,360,min,PRD assumption
+battery_wh,480,Wh,SolarLab assumption
+reserve,0.1,fraction,SolarLab assumption
+charge_efficiency,0.89,fraction,SolarLab synthetic rig log
