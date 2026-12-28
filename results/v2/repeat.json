@@ -1,0 +1,112 @@
+{
+ "none-9300": {
+  "seed": 9300,
+  "policy": "none",
+  "bound_source": "none: mean belief",
+  "wall_s": 4.8,
+  "commit": "5120beaa624093de82380dcb836effb59984bb30",
+  "prereg_commit": "5120beaa624093de82380dcb836effb59984bb30",
+  "solarlab_commit": "2ba84d038abbd810e4b3667ef9e901807d45db23",
+  "config_sha256": "578ca65ce9b84df0d3884dbccffd30293d998843f2ea4d8e1409443040aadbcb",
+  "rig_sha256": "90d4e05df3eb91d45b46871ecf0fd62c1f9fbeb5daa4530e0b160e3af9de5ced",
+  "scipy": "1.18.1",
+  "highs_binary_sha256": "33fb5a6a86b8fb914b26e69f8f046274b0b043d202511109365d3fde180c540d",
+  "numpy": "2.3.5",
+  "python": "3.12.16",
+  "t1_sha256": "2cd28b1be831c4534dc5db58c235d9bd02d2d0a859570199886a3b245e622d3c",
+  "files": {
+   "BELIEFS.jsonl": "099c3afe45e8cdf2d5ac890a310f1b56dc7930d6359120e376fb168b42218e56",
+   "ACTIONS.jsonl": "edd845d75efee766b815e07cee018b6ac7f459a860a0d275bcea7b5e81a6d524",
+   "LEDGER.jsonl": "5c4c7b2a6e7581a8a50e52faf4ff53c1ce4f33c25a5f8fd5ad972a9cf91ed7ca",
+   "solves.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  }
+ },
+ "oracle-9300": {
+  "seed": 9300,
+  "policy": "oracle",
+  "bound_source": "none: mean belief",
+  "wall_s": 69.7,
+  "commit": "5120beaa624093de82380dcb836effb59984bb30",
+  "prereg_commit": "5120beaa624093de82380dcb836effb59984bb30",
+  "solarlab_commit": "2ba84d038abbd810e4b3667ef9e901807d45db23",
+  "config_sha256": "578ca65ce9b84df0d3884dbccffd30293d998843f2ea4d8e1409443040aadbcb",
+  "rig_sha256": "90d4e05df3eb91d45b46871ecf0fd62c1f9fbeb5daa4530e0b160e3af9de5ced",
+  "scipy": "1.18.1",
+  "highs_binary_sha256": "33fb5a6a86b8fb914b26e69f8f046274b0b043d202511109365d3fde180c540d",
+  "numpy": "2.3.5",
+  "python": "3.12.16",
+  "t1_sha256": "2cd28b1be831c4534dc5db58c235d9bd02d2d0a859570199886a3b245e622d3c",
+  "files": {
+   "BELIEFS.jsonl": "6b9e92f50bf3fdef7ca124de9b74af2d7b2b2e7d032136f03353efc42bada318",
+   "ACTIONS.jsonl": "1238b62beff08c3c87f5a3d23ed5db9b008e982954522b7ce9f134ce2d5e2017",
+   "LEDGER.jsonl": "96fddcd6b857b0ed11170ed0e5d50ceeebedbd6d03f1ade812ef67057853e994",
+   "solves.json": "d1a3acd4cfe66f636f00f35dce7e4305aeb75612ac525d3680875e644e10063b"
+  }
+ },
+ "risk-9300": {
+  "seed": 9300,
+  "policy": "risk",
+  "bound_source": "SolarFusion ensemble mean plus 1.96 mixture SD, uncalibrated",
+  "wall_s": 9.1,
+  "commit": "5120beaa624093de82380dcb836effb59984bb30",
+  "prereg_commit": "5120beaa624093de82380dcb836effb59984bb30",
+  "solarlab_commit": "2ba84d038abbd810e4b3667ef9e901807d45db23",
+  "config_sha256": "578ca65ce9b84df0d3884dbccffd30293d998843f2ea4d8e1409443040aadbcb",
+  "rig_sha256": "90d4e05df3eb91d45b46871ecf0fd62c1f9fbeb5daa4530e0b160e3af9de5ced",
+  "scipy": "1.18.1",
+  "highs_binary_sha256": "33fb5a6a86b8fb914b26e69f8f046274b0b043d202511109365d3fde180c540d",
+  "numpy": "2.3.5",
+  "python": "3.12.16",
+  "t1_sha256": "2cd28b1be831c4534dc5db58c235d9bd02d2d0a859570199886a3b245e622d3c",
+  "files": {
+   "BELIEFS.jsonl": "bc7726cf16b08b4cf98a73ba8af6eb9e9e73304e785d5fdbd2d967c4253c702a",
+   "ACTIONS.jsonl": "b1d736c06d3b31043b371ba859d9fadeb9df7ab93606210303569b654bb8688c",
+   "LEDGER.jsonl": "c0fea5b48238437cd4f422c0be2937c277927ff4cd650742790aceb7129868ab",
+   "solves.json": "523907d366515bd1c64e3195115a34e128b026a172ebc57d564aa8e221568404"
+  }
+ },
+ "threshold-9300": {
+  "seed": 9300,
+  "policy": "threshold",
+  "bound_source": "none: mean belief",
+  "wall_s": 9.5,
+  "commit": "5120beaa624093de82380dcb836effb59984bb30",
+  "prereg_commit": "5120beaa624093de82380dcb836effb59984bb30",
+  "solarlab_commit": "2ba84d038abbd810e4b3667ef9e901807d45db23",
+  "config_sha256": "578ca65ce9b84df0d3884dbccffd30293d998843f2ea4d8e1409443040aadbcb",
+  "rig_sha256": "90d4e05df3eb91d45b46871ecf0fd62c1f9fbeb5daa4530e0b160e3af9de5ced",
+  "scipy": "1.18.1",
+  "highs_binary_sha256": "33fb5a6a86b8fb914b26e69f8f046274b0b043d202511109365d3fde180c540d",
+  "numpy": "2.3.5",
+  "python": "3.12.16",
+  "t1_sha256": "2cd28b1be831c4534dc5db58c235d9bd02d2d0a859570199886a3b245e622d3c",
+  "files": {
+   "BELIEFS.jsonl": "d20ed992e1f791a6024f6ae7fd7447a37fc10fb5473098d6a64d3b3cfa97f48d",
+   "ACTIONS.jsonl": "f9ef36c1fb5c6f32419740d92eab09a8c71d1f2112a2aabbebe42d99e4a5b289",
+   "LEDGER.jsonl": "f3f868e2f8c46a67e882b1534f244a5144f965d5c6c703927dedafee7f5725da",
+   "solves.json": "25d4074f5214ab9ace11117cc8d970dd2a920008a9324e98db8ae1a8590411ff"
+  }
+ },
+ "vesper-9300": {
+  "seed": 9300,
+  "policy": "vesper",
+  "bound_source": "none: mean belief",
+  "wall_s": 165.8,
+  "commit": "5120beaa624093de82380dcb836effb59984bb30",
+  "prereg_commit": "5120beaa624093de82380dcb836effb59984bb30",
+  "solarlab_commit": "2ba84d038abbd810e4b3667ef9e901807d45db23",
+  "config_sha256": "578ca65ce9b84df0d3884dbccffd30293d998843f2ea4d8e1409443040aadbcb",
+  "rig_sha256": "90d4e05df3eb91d45b46871ecf0fd62c1f9fbeb5daa4530e0b160e3af9de5ced",
+  "scipy": "1.18.1",
+  "highs_binary_sha256": "33fb5a6a86b8fb914b26e69f8f046274b0b043d202511109365d3fde180c540d",
+  "numpy": "2.3.5",
+  "python": "3.12.16",
+  "t1_sha256": "2cd28b1be831c4534dc5db58c235d9bd02d2d0a859570199886a3b245e622d3c",
+  "files": {
+   "BELIEFS.jsonl": "20da6b7c7c05fd7daedd977277e87224c08fb68af0cff480548a1ab46a19abbb",
+   "ACTIONS.jsonl": "99c03a3687d3b662013d0dfa7fe45c63cd829ffc752e83e68c733e15eb5172d9",
+   "LEDGER.jsonl": "0924d5c6f41b1bfb2085ead8de6debad0b08b66f105403ffcb4514bc5688664e",
+   "solves.json": "c2d050e6651df647557825bf6f40c43e9728a853d2ddbd4f0c92c063f5bb0680"
+  }
+ }
+}

@@ -9,6 +9,14 @@ costs are assumptions and placeholders until the rig is measured.
 
 *(Formerly SolarSortie and SolPlan-MILP. Vesper: the evening star, and the bell for evening work.)*
 
+## Mission release
+
+The [transfer report](docs/TRANSFER.md) covers the frozen SolarFusion v5
+replay and a new SolarLab study with ten power networks, five fresh seeds
+and five policy arms. See the [ZBOX reproduction guide](docs/REPRODUCE.md)
+and [per-seed results](results/v2/summary.csv). The original Kalman-filter
+study remains available [separately](docs/INTEGRATION_REPORT.md).
+
 ## Use
 
 ```bash

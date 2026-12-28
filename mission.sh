@@ -10,4 +10,6 @@ if [ "$1" = t1 ]; then
     cd "$SOLARFUSION"
     exec "$py" -m vesper.fusion
 fi
+if [ "$1" = tests ]; then exec "$py" -m pytest -q; fi
+if [ "$1" = verify ]; then exec "$py" -m vesper.verify; fi
 exec "$py" -m vesper.study "$@"

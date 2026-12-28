@@ -54,7 +54,7 @@ Wall time per plant-year: Vesper about 150 s, oracle about 70 s, CPU only.
 
 ## Open
 
-- T1 and a study on SolarFusion's beliefs, once the lab PC is reachable. Until then the tag `solarlab-mission-v1.0` is withheld.
+- T1 and the new SolarFusion study are now documented in the [transfer report](TRANSFER.md). The original v1 results above are unchanged.
 - Measured rig constants. The battery is the limit that matters most.
 - A next study needs its own registration and new seeds. Candidates: tell the planner about rain, and require a margin before it washes.
 - **Thesis use.** Supports the planning section as a bound on what planning can add (0.7% over a tuned threshold in this scenario), and as a negative result for the
