@@ -1,0 +1,4 @@
+8a3edee39c04a65eb23248cb6af5f3eaff07b879fcc78163a322a6ecc8db93d0  configs/robots/uav_kestrel_7.yaml
+5ad7b80f907b85253054e161febf39a994304fa18233475a0f758aaf26ca99c4  configs/robots/ugv_ratel_x.yaml
+ebc77e3fb27394e9dcbd7f13d0c14d8325219e62c3a3dab488d497f0783fbc1e  maps/drone/flight.py
+abdf523e95f17377c61d6012ee350ea7a4e58541a7dd9aaf16263df805cce431  maps/drone/world.py

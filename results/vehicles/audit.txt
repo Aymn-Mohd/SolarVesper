@@ -1,0 +1,16 @@
+  park pass_type   angle  frames  whole  unique
+europe      full    side    2573   2553     721
+europe      full   front    2573   2492     745
+europe      full    back    2573   2381     724
+europe      full    high    2573   2555     728
+europe      full     low    2573   2490     719
+europe    flight   nadir     150    150     144
+europe    flight oblique     150    150     163
+  sand      full    side    2290   1867     150
+  sand      full   front    2290   2129     152
+  sand      full    back    2290   1810     140
+  sand      full    high    2290   1989     150
+  sand      full     low    2290   1752     150
+  sand    flight   nadir     150    150      38
+  sand    flight oblique     150    150      38
+checked days 18250 maximum kWh error 1.1641532182693481e-10

@@ -42,5 +42,5 @@ the audit and compares the repeat, excluding solver timing and machine
 metadata from byte equality. To rerun the audit, use a fresh output
 directory with links to the original policy folders and pass `--out`.
 
-The private repository stores summaries and hashes. The raw daily files,
+This repository includes summaries and hashes. The raw daily files,
 weights and original P6 results stay on the ZBOX.

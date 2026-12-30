@@ -1,21 +1,34 @@
 # SolarVesper
 
-SolarVesper plans the night shift of a solar-farm robot. Each evening it reads how dirty every row probably is, and picks the rows to wash,
-to inspect and to skip within the robot's time and battery. It also computes what a planner with perfect foresight would
-have won, so every policy can be scored as a fraction of that.
+SolarVesper schedules overnight cleaning and inspection for photovoltaic plants in [SolarLab](https://github.com/Aymn-Mohd/SolarLab). It chooses which rows to wash, inspect or skip while respecting battery capacity, travel time and access restrictions.
 
-It is the planning layer of [SolarLab](https://github.com/Aymn-Mohd/SolarLab), and every simulated test runs on SolarLab. All results are simulated. The robot's
-costs are assumptions and placeholders until the rig is measured.
+## Simulation results
 
-*(Formerly SolarSortie and SolPlan-MILP. Vesper: the evening star, and the bell for evening work.)*
+Across five simulated years on a 40-row plant, adaptive dispatch recovered **22,715 kWh per year** after charging. It used **15.4% fewer row washes** than a weekly rotation and recovered an additional 175 kWh per year on average. Vehicle loads and wash costs are simulated assumptions.
 
-## Mission release
+![Mean annual net recovery and row washes for monthly, fortnightly, weekly and adaptive schedules](docs/figures/calendar.png)
 
-The [transfer report](docs/TRANSFER.md) covers the frozen SolarFusion v5
-replay and a new SolarLab study with ten power networks, five fresh seeds
-and five policy arms. See the [ZBOX reproduction guide](docs/REPRODUCE.md)
-and [per-seed results](results/v2/summary.csv). The original Kalman-filter
-study remains available [separately](docs/INTEGRATION_REPORT.md).
+[Cleaning calendars](results/standard/README.md) · [Rover and drone constraints](results/vehicles/README.md) · [MLP, SolarFusion and MPC comparison](results/comparison/README.md)
+
+### How much does the estimate matter?
+
+In a separate experiment with a fixed travel charge, the 1% threshold beat the rolling mixed-integer linear programme (MILP) in all five years. Each point below compares two policies under the same weather. Positive values favour the rule.
+
+<img src="docs/figures/paired.png" width="550" alt="Per-seed net recovery differences for threshold and risk rules relative to the rolling MILP">
+
+Giving the planners the true current soiling state reversed the ranking. Both recovered over 99.7% of the net energy achieved by the perfect-foresight reference. This exploratory test reused the same five years.
+
+<img src="docs/figures/true_state.png" width="550" alt="Shortfall from the foresight reference with estimated and true soiling">
+
+The nominal 95% intervals covered only 46.8% of row-days under the rolling MILP. The chart shows the variation in coverage and bias across seeds.
+
+<img src="docs/figures/belief.png" width="550" alt="Soiling interval coverage and signed estimation bias by weather seed">
+
+## Study records
+
+[Transfer results](docs/TRANSFER.md) · [Per-seed measurements](results/v2/summary.csv) · [Kalman filter baseline](docs/INTEGRATION_REPORT.md) · [Reproduction guide](docs/REPRODUCE.md)
+
+The planner runs locally with NumPy and SciPy. Replaying the full estimator study requires separate SolarLab data and frozen SolarFusion weights.
 
 ## Use
 
